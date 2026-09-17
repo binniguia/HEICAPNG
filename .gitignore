@@ -1,0 +1,59 @@
+# Entornos y archivos generados por Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Configuración local de editores
+.idea/
+.vscode/
+
+# Pruebas locales (no se distribuyen en este repositorio)
+test_*.py
+*_test.py
+tests/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Capturas de revisión y resultados locales
+/ui_*.png
+PNG/
+*.heic
+*.HEIC
+*.log
+*.tmp
+
+# Empaquetados y ejecutables generados
+/build/
+/dist/
+*.exe
+
+# Credenciales, claves y configuración privada
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+secrets*.toml
+
+# Archivos propios del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Solo los recursos gráficos necesarios para la aplicación
+/[Aa]ssets/*
+!/[Aa]ssets/2607_icon_BG_512.png
+!/[Aa]ssets/binniguia.ico
+!/[Aa]ssets/folder_icon.png
+!/[Aa]ssets/play_icon.png
+!/[Aa]ssets/support_me_on_kofi_dark.png
+!/[Aa]ssets/support_me_on_kofi_badge_dark.png
+!/[Aa]ssets/taco.png
