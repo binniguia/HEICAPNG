@@ -4,7 +4,7 @@ import ttkbootstrap as ttk
 
 from styles import (
     COLOR_PAPER,
-    COLOR_VIOLET,
+    COLOR_CHARCOAL,
 )
 
 
@@ -86,7 +86,7 @@ def show_license_info(parent):
         container,
         text="PolyForm Noncommercial License 1.0.0 ↗",
         style="Paper.TLabel",
-        foreground=COLOR_VIOLET,
+        foreground=COLOR_CHARCOAL,
         font=("Segoe UI", 11, "underline"),
         cursor="hand2",
         takefocus=True,

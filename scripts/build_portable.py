@@ -12,7 +12,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = (
-    '2607_icon_BG_512.png', 'binniguia.ico', 'folder_icon.png',
+    '2609_Icon_512x512.png', 'binniguia.ico', 'folder_icon.png',
     'play_icon.png', 'support_me_on_kofi_dark.png',
     'support_me_on_kofi_badge_dark.png', 'taco.png',
 )

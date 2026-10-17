@@ -3,7 +3,7 @@ Aplicación de Windows para convertir imágenes HEIC a PNG por lotes.
 Seleccionas una carpeta y hace una copia en PNG de todos los archivos de esa carpeta, sin destruir los originales.
 Desarrollada en python 3.12, ttkbootstrap para la interfaz, y Pillow/pillow-heif como motor para convertir archivos.
 Las versiones de las dependencias se encuentran en `requirements.txt`.
-Primera versión en desarrollo: 1.0.0. sep 2026
+Versión: 1.0.1 · octubre de 2026
 Plataforma objetivo: Windows 10 y Windows 11 de 64 bits.
 
 ## Qué hace

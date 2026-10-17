@@ -12,11 +12,11 @@ import ttkbootstrap
 from PIL import Image, ImageTk, ImageOps
 
 from converter import find_heic_files, convert_batch
-from styles import configure_styles, COLOR_PAPER, COLOR_CHARCOAL, COLOR_GRAY, COLOR_TERRACOTTA, COLOR_CTA_FILL
+from styles import configure_styles, COLOR_PAPER, COLOR_CHARCOAL, COLOR_GRAY, COLOR_ORANGE, COLOR_CTA_FILL, COLOR_YELLOW, COLOR_ERROR, COLOR_WARNING
 from about import show_license_info
 
 APP_NAME = "HEICAPNG"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 KOFI_URL = "https://ko-fi.com/i/IA5P226SC1W"
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -30,6 +30,11 @@ def action_icon(filename, disabled=False, size=(112, 112)):
         artwork = source.convert("RGBA")
     artwork = artwork.crop(artwork.getbbox())
     artwork.thumbnail(size, Image.Resampling.LANCZOS)
+    if filename in ("folder_icon.png", "play_icon.png"):
+        # Render existing action artwork in brand neutrals; keep source PNGs intact.
+        alpha = artwork.getchannel("A")
+        artwork = ImageOps.colorize(ImageOps.grayscale(artwork), COLOR_CHARCOAL, COLOR_PAPER).convert("RGBA")
+        artwork.putalpha(alpha)
     if disabled:
         alpha = artwork.getchannel("A")
         artwork = ImageOps.grayscale(artwork).convert("RGBA")
@@ -95,8 +100,8 @@ class HEICAPNGApp(ttkbootstrap.Window):
     def labeled_action(self, parent, title, subtitle, image, command, vertical=False, disabled=False):
         # Separate labels allow two font weights while retaining a real ttk button.
         button = ttk.Button(parent, style="Action.TButton", command=command)
-        background = "#DEDAD4" if disabled else "#DEDEF9"
-        foreground = COLOR_GRAY if disabled else "#5B5FEF"
+        background = "#DEDAD4" if disabled else COLOR_YELLOW
+        foreground = COLOR_GRAY if disabled else COLOR_CHARCOAL
         content = tk.Frame(button, background=background)
         content.pack(padx=28, pady=18)
         icon = tk.Label(content, image=image, background=background)
@@ -136,11 +141,11 @@ class HEICAPNGApp(ttkbootstrap.Window):
                 self.convert_button.pack()
             else:
                 ttk.Label(area, text="Convirtiendo...", style="Heading.TLabel").pack(pady=(28, 12))
-                self.progress_bar = ttk.Progressbar(area, maximum=len(self.heic_files), style="Violet.Horizontal.TProgressbar")
+                self.progress_bar = ttk.Progressbar(area, maximum=len(self.heic_files), style="Fire.Horizontal.TProgressbar")
                 self.progress_bar.pack(fill="x", padx=24)
                 self.numeric_progress = ttk.Label(area, text=f"0 / {len(self.heic_files)}", style="Heading.TLabel")
                 self.numeric_progress.pack(pady=10)
-                self.progress_label = ttk.Label(area, text=f"Convirtiendo archivo 1 de {len(self.heic_files)}...", style="Secondary.TLabel")
+                self.progress_label = ttk.Label(area, text=f"Procesados: 0 de {len(self.heic_files)}", style="Secondary.TLabel")
                 self.progress_label.pack(pady=(16, 0))
         else:
             self.create_result(area)
@@ -174,11 +179,12 @@ class HEICAPNGApp(ttkbootstrap.Window):
 
     def create_result(self, area):
         result = self.result
-        warning = bool(result.failed) or result.converted == 0
-        prefix = "Warning" if warning else "Success"
+        warning = bool(result.failed or result.skipped) or result.converted == 0
+        all_failed = bool(result.failed) and result.converted == 0 and not result.skipped
+        prefix = "Error" if all_failed else "Warning" if warning else "Success"
         row = ttk.Frame(area, style=f"{prefix}.TFrame", padding=12)
         row.pack(fill="x")
-        ttk.Label(row, text="⚠" if warning else "✓", style=f"{prefix}Icon.TLabel").pack(side="left", padx=(0, 10))
+        ttk.Label(row, text="✕" if all_failed else "⚠" if warning else "✓", style=f"{prefix}Icon.TLabel").pack(side="left", padx=(0, 10))
         body = ttk.Frame(row, style=f"{prefix}.TFrame")
         body.pack(side="left", fill="x", expand=True)
         ttk.Label(body, text="Conversión terminada", style=f"{prefix}Heading.TLabel").pack(anchor="w")
@@ -208,7 +214,7 @@ class HEICAPNGApp(ttkbootstrap.Window):
                 right, bottom-radius, right, bottom, right-radius, bottom,
                 x+radius, bottom, x, bottom, x, bottom-radius, x, y+radius, x, y,
                 smooth=True, splinesteps=24, fill=COLOR_CTA_FILL,
-                outline=COLOR_TERRACOTTA, width=2, tags="border")
+                outline=COLOR_ORANGE, width=2, tags="border")
             cta_surface.tag_lower("border")
         cta_surface.bind("<Configure>", layout_cta)
         ttk.Label(card, text="¿Te sirvió HEICAPNG?", style="CTAHeading.TLabel").pack(pady=(0, 4))
@@ -218,13 +224,13 @@ class HEICAPNGApp(ttkbootstrap.Window):
         ttk.Label(artwork, image=self.icons["badge"], style="CTA.TLabel").pack(side="left")
         ttk.Label(card, text="Invítame un taco", style="CTA.TLabel").pack(pady=(4, 0))
         self.bind_surface(cta_surface, lambda: webbrowser.open(KOFI_URL))
-        restart = tk.Frame(area, background="#DEDEF9", padx=28, pady=10,
-                           highlightthickness=1, highlightbackground="#DEDEF9", highlightcolor="#5B5FEF")
+        restart = tk.Frame(area, background=COLOR_YELLOW, padx=28, pady=10,
+                           highlightthickness=1, highlightbackground=COLOR_YELLOW, highlightcolor=COLOR_CHARCOAL)
         restart.pack()
         tk.Label(restart, text="↻ Nueva conversión", font=("Segoe UI", 11, "bold"),
-                 background="#DEDEF9", foreground="#5B5FEF").pack()
+                 background=COLOR_YELLOW, foreground=COLOR_CHARCOAL).pack()
         tk.Label(restart, text="Seleccionar otra carpeta", font=("Segoe UI", 11),
-                 background="#DEDEF9", foreground="#5B5FEF").pack()
+                 background=COLOR_YELLOW, foreground=COLOR_CHARCOAL).pack()
         self.bind_surface(restart, self.reset_workflow)
 
     def bind_surface(self, surface, command):
@@ -291,7 +297,7 @@ class HEICAPNGApp(ttkbootstrap.Window):
                     done, total = data
                     self.progress_bar.configure(value=done)
                     self.numeric_progress.configure(text=f"{done} / {total}")
-                    self.progress_label.configure(text=f"Convirtiendo archivo {min(done+1, total)} de {total}...")
+                    self.progress_label.configure(text=f"Procesados: {done} de {total}")
                 elif kind == "conflict":
                     self.show_conflict(*data)
                 elif kind == "finished":
@@ -350,9 +356,12 @@ class HEICAPNGApp(ttkbootstrap.Window):
             scrollbar.pack(side="right", fill="y")
             details.pack(side="left", fill="both", expand=True)
             details.configure(yscrollcommand=scrollbar.set)
-            lines = [f"FALLÓ: {name}\nMotivo: {reason}\n" for name, reason in result.failed]
-            lines += [f"OMITIDO: {name}\n" for name in result.skipped]
-            details.insert("1.0", "\n".join(lines))
+            details.tag_configure("error", foreground=COLOR_ERROR)
+            details.tag_configure("omitted", foreground=COLOR_WARNING)
+            for name, reason in result.failed:
+                details.insert("end", f"FALLÓ: {name}\nMotivo: {reason}\n\n", "error")
+            for name in result.skipped:
+                details.insert("end", f"OMITIDO: {name}\n\n", "omitted")
             details.configure(state="disabled")
         ttk.Button(frame, text="Cerrar", command=dialog.destroy).pack(pady=(16, 0))
         dialog.grab_set()

@@ -13,6 +13,8 @@ __pycache__/
 test_*.py
 *_test.py
 tests/
+# Fotos originales, PNG comparativos, informes y scripts de rendimiento
+/[Tt][Ee][Ss][Tt]_[Ff][Ii][Ll][Ee][Ss]/
 .pytest_cache/
 .coverage
 .coverage.*
@@ -21,8 +23,7 @@ htmlcov/
 # Capturas de revisión y resultados locales
 /ui_*.png
 PNG/
-*.heic
-*.HEIC
+*.[hH][eE][iI][cC]
 *.log
 *.tmp
 
@@ -50,7 +51,7 @@ Desktop.ini
 
 # Solo los recursos gráficos necesarios para la aplicación
 /[Aa]ssets/*
-!/[Aa]ssets/2607_icon_BG_512.png
+!/[Aa]ssets/2609_Icon_512x512.png
 !/[Aa]ssets/binniguia.ico
 !/[Aa]ssets/folder_icon.png
 !/[Aa]ssets/play_icon.png

@@ -1,3 +1,11 @@
+# HEICAPNG 1.0.1
+
+- Nueva paleta de BinniGuia, icono actualizado y colores de éxito, advertencia y error en el resumen.
+- Conversión con compresión PNG 3 y hasta dos trabajadores simultáneos, con un hilo de decodificación HEIC por imagen.
+- Uso de un solo trabajador cuando se detecta un único procesador lógico o no se puede determinar la cantidad.
+- Se conservan la resolución y los píxeles respecto a la conversión anterior; los PNG pueden ocupar más espacio.
+- Se mantienen las opciones de sobrescribir, crear nombre único o saltar, y el manejo de archivos fallidos.
+
 HEICAPNG convierte imágenes HEIC a PNG localmente, conservando los originales.
 
 - Plataforma objetivo: Windows 10 y 11 de 64 bits.
